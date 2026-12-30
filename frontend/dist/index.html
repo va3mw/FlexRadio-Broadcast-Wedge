@@ -112,6 +112,12 @@ input[type=number] { width: 80px; }
       <div class="hint">The port defaults to 4996.</div>
       <div class="field"><span>Broadcast on</span><select id="sIface"></select></div>
     </div>
+    <div class="group" id="grpInstall" style="display:none">
+      <b>Install</b>
+      <button class="btn light" id="btnInstall" title="Copy Broadcast Wedge to Program Files, add it to the Start menu and restart from there. Windows asks for permission.">Install Broadcast Wedge</button>
+      <button class="btn light" id="btnTools" title="Add this copy to the VA3MW Tools folder in the Start menu">Add to VA3MW Tools (Start menu)</button>
+      <button class="btn light" id="btnDesk" title="Add a shortcut to this copy">Add desktop shortcut</button>
+    </div>
     <div class="err-text" id="sErr"></div>
   </div>
   <div class="foot">
@@ -363,6 +369,13 @@ async function openSettings() {
   open("setDlg");
 }
 $("btnSettings").onclick = openSettings;
+// Only in the desktop app: the web page must not install anything.
+for (const [id, fn] of [["btnInstall", "Install"], ["btnTools", "AddToTools"], ["btnDesk", "AddToDesktop"]])
+  $(id).onclick = async () => {
+    $(id).disabled = true;
+    try { const m = await window.go.wailssetup.Setup[fn](); if (m) toast(m); } catch (e) { toast(String(e)); }
+    $(id).disabled = false;
+  };
 $("btnSetCancel").onclick = () => close("setDlg");
 $("btnSetSave").onclick = async () => {
   try {
@@ -419,6 +432,11 @@ async function init() {
   if (!(window.go && window.runtime)) { setTimeout(init, 50); return; }
   window.runtime.EventsOn("status", onStatus);
   window.runtime.EventsOn("log", addLogs);
+  const setup = window.go.wailssetup.Setup;
+  if (await setup.Supported()) {
+    $("grpInstall").style.display = "";
+    if (!await setup.Available()) $("btnInstall").style.display = "none";
+  }
   addLogs(await call("GetLogs", 0));
   onStatus(await call("GetStatus"));
 }

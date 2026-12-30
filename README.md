@@ -57,6 +57,15 @@ Any number of USCs can use one RSC, and one USC can use several RSCs.
    enter the RSC PC's IP address (as reachable over the VPN).
 3. Start SmartSDR. The remote radios are in the chooser.
 
+### Installing it (optional)
+
+Broadcast Wedge runs from wherever you saved it. If you like, **Settings** in the Windows app also offers:
+
+- **Install Broadcast Wedge**: asks for administrator permission, copies it to `C:\Program Files\BroadcastWedge`, adds it to **VA3MW Tools** in the Start menu, offers a desktop shortcut and restarts from there. Your settings are kept.
+- **Add to VA3MW Tools** and **Add desktop shortcut**: just a shortcut to the copy that is running.
+
+To remove it, close it, then delete that folder and the shortcuts.
+
 ### Choosing which radios appear
 
 Each end has its own tick box per radio, and both are on by default:
@@ -122,12 +131,12 @@ Raspberry Pi OS (or any arm64 Debian), so a Pi can take the place of the PC at
 either end. It talks to the Windows program in either direction.
 
 Check the Pi is 64-bit (`uname -m` prints `aarch64`), then download
-`broadcastwedge_2.2.0_arm64.deb` from the
+`broadcastwedge_2.2.1_arm64.deb` from the
 [releases page](https://github.com/va3mw/FlexRadio-Broadcast-Wedge/releases)
 and install it:
 
 ```
-sudo apt install ./broadcastwedge_2.2.0_arm64.deb
+sudo apt install ./broadcastwedge_2.2.1_arm64.deb
 ```
 
 The service starts immediately and at every boot. Open

@@ -14,7 +14,7 @@ import (
 	"github.com/va3mw/FlexRadio-Broadcast-Wedge/internal/wedge"
 )
 
-const Version = "2.2.0"
+const Version = "2.2.1"
 
 type Service struct {
 	log    *logx.Logger
